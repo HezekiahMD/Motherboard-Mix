@@ -27,10 +27,8 @@ float life = 1.0 - t; // 1 -> 0
 
 //Position: start on the sphere surface, drift outward + upward.
 vec3 local = aDir * uBallRadius
-
-aDir * (uPopSpeed * t)
-
-vec3(0.0, uRiseSpeed * t * t, 0.0);
+             + aDir * (uPopSpeed * t)
+             + vec3(0.0, uRiseSpeed * t * t, 0.0);
 
 vec4 viewPos = uModelViewMatrix * vec4(local, 1.0);
 gl_Position = uProjectionMatrix * viewPos;
