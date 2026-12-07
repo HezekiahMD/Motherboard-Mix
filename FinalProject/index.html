@@ -1,0 +1,122 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CS452</title>
+  <meta name="description" content="Browser for CS452 Code">
+  <meta name="author" content="CS452 Student">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;   /* horizontally centers children */
+      margin: 0;
+      padding-top: 5%;
+      background-color: black;
+    }
+
+    /* Wrapper is sized to the canvas so overlays align to its edges */
+    #gameWrapper {
+      position: relative;
+      width: 640px;
+      height: 480px;
+    }
+
+    #glCanvas {
+      display: block;
+    }
+
+    /* -------- Score HUD (top-left) -------- */
+    #hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-family: monospace;
+      font-size: 20px;
+      pointer-events: none;    /* never blocks canvas / keyboard */
+    }
+
+    /* -------- Full-canvas overlays (start + end) -------- */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.75);
+      color: #fff;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    .overlay.hidden { display: none; }
+
+    .overlay h1 {
+      font-size: 44px;
+      margin: 0 0 12px;
+      letter-spacing: 2px;
+    }
+    .overlay p {
+      font-size: 18px;
+      margin: 4px 0;
+      opacity: 0.9;
+    }
+    .overlay button {
+      margin-top: 22px;
+      padding: 10px 28px;
+      font-size: 20px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 2px solid #fff;
+      background: transparent;
+      color: #fff;
+      transition: background 0.15s ease;
+    }
+    .overlay button:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  <div id="gameWrapper">
+    <canvas id="glCanvas" width="640" height="480"></canvas>
+
+    <!-- Score HUD (visible during play) -->
+    <div id="hud">Score: <span id="scoreVal">0</span></div>
+
+  <audio id="shiftSfx" src="resources/audio/Shift.mp3" preload="auto"></audio>
+  <audio id="deadSfx"  src="resources/audio/YouLose.mp3" preload="auto"></audio>
+  <audio id="bgMusic" src="resources/audio/Theme.mp3" loop preload="auto"></audio>
+
+    <!-- Start screen (visible initially) -->
+    <div id="startScreen" class="overlay">
+      <h1>Motherboard Mix</h1>
+      <p>Press A or D to start</p>
+    </div>
+
+    <!-- End screen (hidden until game over) -->
+    <div id="endScreen" class="overlay hidden">
+      <h1>GAME OVER</h1>
+      <p>Final Score: <span id="finalScore">0</span></p>
+      <p>Press A or D to play again</p>
+    </div>
+  </div>
+
+  <br>
+  <!-- If you add a file, make sure to include it here! -->
+  <script src="js/main.js"></script>
+  <script src="js/shader.js"></script>
+  <script src="js/vertex-data.js"></script>
+  <script src="js/drawable.js"></script>
+  <script src="js/helpers.js"></script>
+  <script src="js/obj-loader.js"></script>
+  <!-- http://glmatrix.net/docs/ -->
+  <script src="js/gl-matrix-min.js"></script>
+</body>
+</html>
